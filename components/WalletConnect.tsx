@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { connectWallet, getJPYCBalance } from '../lib/web3';
 import { useWalletStore } from '../lib/store';
 import { Wallet, LogOut } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 export default function WalletConnect() {
   const [isLoading, setIsLoading] = useState(false);
@@ -31,8 +32,19 @@ export default function WalletConnect() {
       const { address: walletAddress } = await connectWallet();
       const jpycBalance = await getJPYCBalance(walletAddress);
       setWallet(walletAddress, jpycBalance);
+      toast.success('ウォレット接続成功！');
     } catch (err: any) {
-      setError(err.message);
+      console.error('Connection error:', err);
+      // user rejected action
+      if (err.code === 4001 || err.message?.includes('rejected') || err.message?.includes('declined')) {
+        const msg = '接続リクエストがキャンセルされました。';
+        setError(msg);
+        toast.error(msg);
+      } else {
+        const msg = err.message || '接続に失敗しました。';
+        setError(msg);
+        toast.error(msg);
+      }
     } finally {
       setIsLoading(false);
     }

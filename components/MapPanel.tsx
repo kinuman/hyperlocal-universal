@@ -126,7 +126,7 @@ export default function MapPanel() {
         .maplibregl-popup-close-button { padding: 10px; font-size: 20px; }
         
         .dark-map .maplibregl-canvas {
-          filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+          filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%) !important;
         }
       `}</style>
     </div>
