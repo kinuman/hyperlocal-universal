@@ -8,6 +8,7 @@ const MapPanel = dynamic(() => import('../components/MapPanel'), {
   loading: () => <div className="w-full h-full bg-gray-100 dark:bg-gray-950 animate-pulse" />
 });
 import Sidebar from '../components/Sidebar';
+import BottomNav from '../components/BottomNav';
 import { useAppStore } from '../lib/store';
 import { Toaster } from 'react-hot-toast';
 
@@ -85,15 +86,15 @@ export default function Home() {
         </div>
       </header>
 
-      {/* Main Content Area */}
-      <div className="flex-1 flex overflow-hidden relative">
-        {/* Sidebar - Desktop */}
-        <aside className="w-[450px] hidden lg:block z-20 shadow-2xl relative">
+      {/* Main Content Area - New Responsive Layout */}
+      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+        {/* Desktop Sidebar (Left) - Hidden on Mobile */}
+        <aside className="w-[400px] hidden lg:block z-20 shadow-2xl relative h-full">
           <Sidebar />
         </aside>
 
-        {/* Map Area */}
-        <main className="flex-1 relative z-10">
+        {/* Map Area - Rounded Window on Mobile */}
+        <main className="flex-1 relative z-10 lg:m-4 m-0 rounded-none lg:rounded-[32px] overflow-hidden shadow-2xl border-0 lg:border border-gray-100 dark:border-gray-800">
           <MapPanel />
 
           {/* Spatial Info Overlay */}
@@ -103,14 +104,12 @@ export default function Home() {
               <p className="text-base font-black text-gray-900 dark:text-white">ハッカソン会場周辺</p>
             </div>
           </div>
-
-          {/* Mobile View - Sidebar Overlay */}
-          <div className="lg:hidden absolute inset-0 z-40 pointer-events-none">
-            <div className="absolute inset-0 pointer-events-auto">
-              <Sidebar />
-            </div>
-          </div>
         </main>
+      </div>
+
+      {/* Mobile Bottom Navigation */}
+      <div className="lg:hidden">
+        <BottomNav />
       </div>
 
       <style jsx global>{`
