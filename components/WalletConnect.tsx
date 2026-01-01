@@ -36,12 +36,15 @@ export default function WalletConnect() {
     } catch (err: any) {
       console.error('Connection error:', err);
       // user rejected action
-      if (err.code === 4001 || err.message?.includes('rejected') || err.message?.includes('declined')) {
+      const errorCode = err.code || err.info?.error?.code;
+      const errorMessage = err.message || err.info?.error?.message;
+
+      if (errorCode === 4001 || errorMessage?.includes('rejected') || errorMessage?.includes('declined')) {
         const msg = '接続リクエストがキャンセルされました。';
         setError(msg);
         toast.error(msg);
       } else {
-        const msg = err.message || '接続に失敗しました。';
+        const msg = errorMessage || '接続に失敗しました。';
         setError(msg);
         toast.error(msg);
       }

@@ -1,7 +1,12 @@
 import Head from 'next/head';
 import { useEffect } from 'react';
 import WalletConnect from '../components/WalletConnect';
-import MapPanel from '../components/MapPanel';
+import dynamic from 'next/dynamic';
+
+const MapPanel = dynamic(() => import('../components/MapPanel'), {
+  ssr: false,
+  loading: () => <div className="w-full h-full bg-gray-100 dark:bg-gray-950 animate-pulse" />
+});
 import Sidebar from '../components/Sidebar';
 import { useAppStore } from '../lib/store';
 import { Toaster } from 'react-hot-toast';
@@ -46,7 +51,7 @@ export default function Home() {
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
       </Head>
 
-      <Toaster 
+      <Toaster
         position="top-center"
         toastOptions={{
           style: {
@@ -90,7 +95,7 @@ export default function Home() {
         {/* Map Area */}
         <main className="flex-1 relative z-10">
           <MapPanel />
-          
+
           {/* Spatial Info Overlay */}
           <div className="absolute top-6 left-6 z-20 pointer-events-none">
             <div className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-md p-4 rounded-[24px] shadow-lg border border-gray-100 dark:border-gray-700">

@@ -11,6 +11,22 @@ export default function MapPanel() {
   const { theme } = useTheme();
   const markers = useRef<maplibregl.Marker[]>([]);
 
+  const handleGetCurrentLocation = () => {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        setCurrentLocation(latitude, longitude);
+        map.current?.flyTo({ center: [longitude, latitude], zoom: 15 });
+      },
+      (err) => {
+        console.warn('Geolocation error:', err.message);
+        // Optionally toast error here
+      },
+      { enableHighAccuracy: true }
+    );
+  };
+
   useEffect(() => {
     if (map.current || !mapContainer.current) return;
 
@@ -51,17 +67,7 @@ export default function MapPanel() {
       });
       resizeObserver.observe(mapContainer.current);
 
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            const { latitude, longitude } = pos.coords;
-            setCurrentLocation(latitude, longitude);
-            map.current?.flyTo({ center: [longitude, latitude], zoom: 15 });
-          },
-          (err) => console.warn('Geolocation error:', err.message),
-          { enableHighAccuracy: false, timeout: 5000 }
-        );
-      }
+
 
       return () => {
         resizeObserver.disconnect();
@@ -129,6 +135,15 @@ export default function MapPanel() {
           filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%) !important;
         }
       `}</style>
+      <button
+        onClick={handleGetCurrentLocation}
+        className="absolute bottom-24 right-4 bg-white dark:bg-gray-800 p-3 rounded-full shadow-lg z-10 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+        aria-label="現在地へ移動"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-gray-700 dark:text-white">
+          <polygon points="3 11 22 2 13 21 11 13 3 11" />
+        </svg>
+      </button>
     </div>
   );
 }
