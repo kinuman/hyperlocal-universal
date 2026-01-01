@@ -45,7 +45,7 @@ export default function MapPanel() {
       });
 
       map.current.addControl(new maplibregl.NavigationControl(), 'top-right');
-      
+
       const resizeObserver = new ResizeObserver(() => {
         if (map.current) map.current.resize();
       });
@@ -100,7 +100,7 @@ export default function MapPanel() {
       const marker = new maplibregl.Marker(el)
         .setLngLat([task.location.lng, task.location.lat])
         .setPopup(new maplibregl.Popup({ offset: 25 }).setHTML(`
-          <div style="padding: 20px; font-family: sans-serif; min-width: 200px; background: ${theme === 'dark' ? '#1f2937' : '#fff'}; color: ${theme === 'dark' ? '#fff' : '#000'};">
+          <div style="padding: 20px; font-family: sans-serif; min-width: 200px; background: ${theme === 'dark' ? '#000' : '#fff'}; color: ${theme === 'dark' ? '#fff' : '#000'};">
             <h3 style="font-weight: 900; margin-bottom: 8px; font-size: 18px;">${task.title}</h3>
             <div style="background: #f0fdf4; padding: 10px; border-radius: 12px; margin-bottom: 12px; text-align: center;">
               <span style="font-size: 20px; color: #16a34a; font-weight: 900;">${task.reward} JPYC</span>
@@ -109,16 +109,16 @@ export default function MapPanel() {
           </div>
         `))
         .addTo(map.current!);
-      
+
       markers.current.push(marker);
     });
   }, [tasks, theme]);
 
   return (
     <div className="relative w-full h-full bg-gray-100 dark:bg-gray-950">
-      <div 
-        ref={mapContainer} 
-        className={`absolute inset-0 w-full h-full ${theme === 'dark' ? 'dark-map' : ''}`} 
+      <div
+        ref={mapContainer}
+        className={`absolute inset-0 w-full h-full ${theme === 'dark' ? 'dark-map' : ''}`}
       />
       <style jsx global>{`
         .maplibregl-ctrl-attrib { display: none; }
